@@ -1,0 +1,7 @@
+cradle:
+  stack:
+    - path: "./src"
+      component: "advent2026:lib"
+
+    - path: "./exe/Main.hs"
+      component: "advent2026:exe:advent2026"
