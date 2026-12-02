@@ -2,13 +2,11 @@ cabal-version: 2.2
 
 -- This file has been generated from package.yaml by hpack version 0.39.6.
 --
--- see: https://codeberg.org/sol/hpack
+-- see: https://github.com/sol/hpack
 
 name:           advent2026
 version:        0.1.0.0
 description:    Please see the README on Codeberg at <https://codeberg.org/cdparks/advent2026#readme>
-homepage:       https://codeberg.org/cdparks/advent2026#readme
-bug-reports:    https://codeberg.org/cdparks/advent2026/issues
 author:         Christopher D. Parks
 maintainer:     christopher.daniel.parks@gmail.com
 copyright:      2026 Christopher D. Parks
@@ -18,13 +16,10 @@ build-type:     Simple
 extra-source-files:
     README.md
 
-source-repository head
-  type: git
-  location: https://codeberg.org/cdparks/advent2026
-
 library
   exposed-modules:
       Advent.Day01Spec
+      Advent.Day02Spec
       Advent.Input
       Advent.Parse
       Advent.Prelude

@@ -4,7 +4,7 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Haskell](https://w
 
 |   ❄️   |   🎁   |   ⛄   |   🎄   |
 | :----: | :----: | :----: | :----: |
-| 1 ⭐⭐ | 2      | 3      | 4      |
+| 1 ⭐⭐ | 2 ⭐⭐ | 3      | 4      |
 | 5      | 6      | 7      | 8      |
 | 9      | 10     | 11     | 12     |
 
@@ -14,7 +14,7 @@ Solutions for [Advent of Code](https://adventofcode.com/) in [Haskell](https://w
 
 This project uses the [`hspec`][hspec] test runner as its entry point,
 so the solutions are written as tests. Pass `--help` to the executable
-with `stack run` or `stack run advent2024` to see options available for
+with `stack run` or `stack run advent2026` to see options available for
 running and filtering tests:
 
 ```console
