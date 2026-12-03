@@ -57,6 +57,7 @@ import Data.Hashable as X
 import Data.HashMap.Monoidal as X (MonoidalHashMap)
 import Data.HashMap.Strict as X (HashMap)
 import Data.HashSet as X (HashSet)
+import Data.Int as X
 import Data.IntMap.Strict as X (IntMap)
 import Data.IntSet as X (IntSet)
 import Data.Kind as X (Type, Constraint)
