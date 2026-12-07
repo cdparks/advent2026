@@ -88,6 +88,7 @@ library
     , parallel
     , pqueue
     , safe
+    , sbv
     , text
     , time
     , unliftio
