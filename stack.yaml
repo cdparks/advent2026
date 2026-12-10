@@ -1,6 +1,8 @@
 resolver: nightly-2026-11-30
-extra-deps: []
+extra-deps:
+- disjoint-containers-0.3.0.1@sha256:4a6f4de982d5c3492e4754836e15b47c24b6241bf19312ec586ff5694b34bd9e,1565
 packages:
 - .
 system-ghc: true
 compiler-check: newer-minor
+allow-newer: true
