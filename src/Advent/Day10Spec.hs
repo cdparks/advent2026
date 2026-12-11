@@ -5,6 +5,7 @@ module Advent.Day10Spec
 import Advent.Prelude hiding (Empty)
 
 import Advent.Input
+import Advent.Point
 import Data.HashMap.Strict qualified as HashMap
 import Data.HashMap.Strict ((!))
 import Data.PQueue.Min qualified as Q
@@ -51,12 +52,12 @@ aStar region =
           then go qs
           else do
             let steps' = steps + 1
-            ps <- fmap catMaybes . for dir4 $ \(dx, dy) -> do
+            ps <- fmap catMaybes . for dir4 $ \v -> do
               let
-                next = sort
+                next =
                   [ if n `HashMap.member` region then n else p
-                  | p@(x, y) <- robots
-                  , let n = (x + dx, y + dy)
+                  | p <- robots
+                  , let n = p + v
                   ]
               cost <- getCost next
               if steps' < cost
@@ -67,7 +68,7 @@ aStar region =
                 else pure Nothing
             go $ qs `Q.union` Q.fromList ps
 
-getDistMap :: Region -> HashMap (Int, Int) Int
+getDistMap :: Region -> HashMap Point Int
 getDistMap region = do
   let starts = [(p, 0) | (p, Goal) <- HashMap.toList region]
   go (HashMap.fromList starts) [] starts
@@ -79,16 +80,10 @@ getDistMap region = do
       | Just prev <- HashMap.lookup q dists
       , prev < d -> go dists ps qs
       | otherwise -> do
-        let ns = [(n, d + 1) | n <- neighbors q, n `HashMap.member` region]
+        let ns = [(n, d + 1) | n <- add q <$> dir4, n `HashMap.member` region]
         go (HashMap.insert q d dists) (ns <> ps) qs
 
-neighbors :: (Int, Int) -> [(Int, Int)]
-neighbors (x, y) = [(x + dx, y + dy) | (dx, dy) <- dir4]
-
-dir4 :: [(Int, Int)]
-dir4 = [(0, -1), (0, 1), (-1, 0), (1, 0)] 
-
-type Region = HashMap (Int, Int) Tile
+type Region = HashMap Point Tile
 
 data Tile = Start | Open | Goal
   deriving (Eq, Show)
@@ -98,10 +93,10 @@ parseRegions = map parseRegion . splitOn "\n\n"
 
 parseRegion :: Text -> Region
 parseRegion t = HashMap.fromList $ do
-  (y, row) <- zip [0..] $ lines t
-  (x, col) <- zip [0..] $ unpack row
+  (!y, row) <- zip [0..] $ lines t
+  (!x, col) <- zip [0..] $ unpack row
   case col of
-    '@' -> pure ((x, y), Start)
-    '.' -> pure ((x, y), Open)
-    'S' -> pure ((x, y), Goal)
+    '@' -> pure (Point{..}, Start)
+    '.' -> pure (Point{..}, Open)
+    'S' -> pure (Point{..}, Goal)
     _ -> []

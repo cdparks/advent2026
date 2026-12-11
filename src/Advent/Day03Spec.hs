@@ -5,6 +5,7 @@ module Advent.Day03Spec
 import Advent.Prelude
 
 import Advent.Input
+import Advent.Point
 import Data.Text qualified as T
 import Data.Set qualified as Set
 
@@ -55,9 +56,3 @@ toPoints t = do
   (!y, line) <- zip [0..] $ T.lines t
   (!x, '#') <- zip [0..] $ T.unpack line
   pure Point{..}
-
-data Point = Point
-  { x :: {-# UNPACK #-} !Int
-  , y :: {-# UNPACK #-} !Int
-  }
-  deriving stock (Eq, Ord)

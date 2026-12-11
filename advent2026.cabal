@@ -30,6 +30,7 @@ library
       Advent.Day10Spec
       Advent.Input
       Advent.Parse
+      Advent.Point
       Advent.Prelude
       Spec
   other-modules:
